@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>衣賴 YILAI — 衣櫃大小事，賴給 Agent 就好</title>
+  <meta name="description" content="衣賴 YILAI 是為你和你的 AI Agent 打造的二手穿搭市集。拍照丟給 Agent，寫文案、定價、議價、出貨查詢一次搞定，搭配金流託管與超商店到店寄件。" />
+  <meta property="og:title" content="衣賴 YILAI — 衣櫃大小事，賴給 Agent 就好" />
+  <meta property="og:description" content="拍照丟給你的 Agent，寫文案、定價、上架、議價都能叫它做。金流託管安心交易，7-11／全家寄件超輕鬆。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tautiu.dev/yilai/" />
+  <meta name="theme-color" content="#FBF8F3" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23C8F060'/%3E%3Cpath d='M23 20c0-5 4-8 9-8s9 3 9 8c0 3.2-1.8 5.2-4.8 6.4L32 28l-14.5 11.5C15.5 41.1 16.6 44 19.2 44h25.6c2.6 0 3.7-2.9 1.7-4.5L32 28' fill='none' stroke='%23181918' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FBF8F3;
+      --surface: #FFFFFF;
+      --ink: #181918;
+      --ink-soft: #4F514D;
+      --ink-muted: #767872;
+      --line: rgba(24, 25, 24, 0.12);
+      --line-strong: rgba(24, 25, 24, 0.85);
+      --lime: #C8F060;
+      --lime-deep: #B6E342;
+      --lavender: #DDD4FF;
+      --sky: #CBEBFF;
+      --tangerine: #FFD1AE;
+      --blush: #FFE2E8;
+      --cream-card: #F4EFE6;
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 18px 40px -24px rgba(24, 25, 24, 0.25);
+      --shadow-sticker: 0 6px 0 var(--ink);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(rgba(24, 25, 24, 0.055) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--ink);
+      font-family: "Zen Maru Gothic", "Noto Sans TC", "PingFang TC", "Hiragino Maru Gothic ProN", "Microsoft JhengHei", sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    /* Wordmark */
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .wordmark-badge {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      background: var(--lime);
+      border: 2px solid var(--ink);
+      border-radius: 13px;
+      box-shadow: 0 3px 0 var(--ink);
+      transition: transform 0.2s ease;
+    }
+
+    .wordmark:hover .wordmark-badge {
+      transform: rotate(-6deg) translateY(-1px);
+    }
+
+    .wordmark-text {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 7px;
+      line-height: 1;
+    }
+
+    .wordmark-zh {
+      font-family: "Zen Maru Gothic", "Noto Sans TC", sans-serif;
+      font-weight: 900;
+      font-size: 1.45rem;
+      letter-spacing: 0.04em;
+    }
+
+    .wordmark-en {
+      font-family: "Plus Jakarta Sans", "Zen Maru Gothic", sans-serif;
+      font-weight: 800;
+      font-size: 0.86rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink);
+      opacity: 0.88;
+    }
+
+    .wordmark--lg .wordmark-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      box-shadow: 0 4px 0 var(--ink);
+    }
+
+    .wordmark--lg .wordmark-zh {
+      font-size: 1.9rem;
+    }
+
+    .wordmark--lg .wordmark-en {
+      font-size: 1rem;
+      letter-spacing: 0.24em;
+    }
+
+    /* Header */
+    .site-header {
+      padding: 20px 0 10px;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid var(--line-strong);
+      border-radius: var(--radius-pill);
+      padding: 10px 14px 10px 16px;
+      box-shadow: 0 6px 24px -18px rgba(24, 25, 24, 0.3);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-link {
+      display: none;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      transition: background 0.18s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--cream-card);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--ink);
+      color: var(--bg);
+      font-family: "Plus Jakarta Sans", "Zen Maru Gothic", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 0 3px rgba(200, 240, 96, 0.25);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 42px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      max-width: 610px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--lavender);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      transform: rotate(-1.2deg);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(2.35rem, 6.2vw, 4.35rem);
+      font-weight: 900;
+      line-height: 1.16;
+      letter-spacing: -0.015em;
+    }
+
+    .hero-highlight {
+      position: relative;
+      display: inline-block;
+      z-index: 0;
+    }
+
+    .hero-highlight::after {
+      content: "";
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      bottom: 4px;
+      height: 0.34em;
+      background: var(--lime);
+      border-radius: 8px;
+      z-index: -1;
+      transform: rotate(-0.8deg);
+    }
+
+    .hero-lead {
+      margin: 20px 0 28px;
+      font-size: clamp(1.03rem, 2.2vw, 1.2rem);
+      color: var(--ink-soft);
+      font-weight: 500;
+      max-width: 52ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: var(--lime);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 13px 24px;
+      font-weight: 900;
+      font-size: 1rem;
+      box-shadow: 0 5px 0 var(--ink);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--lime-deep);
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 var(--ink);
+    }
+
+    .btn-primary:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .btn-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 12px 18px;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .agent-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .agent-pill {
+      background: var(--cream-card);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-pill);
+      padding: 4px 11px;
+      font-family: "Plus Jakarta Sans", "Zen Maru Gothic", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Hero Phone / Chat Mock */
+    .hero-visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 16px 6px;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .blob--1 {
+      width: 220px;
+      height: 220px;
+      background: var(--tangerine);
+      top: -4px;
+      right: 6px;
+      opacity: 0.72;
+      filter: blur(2px);
+    }
+
+    .blob--2 {
+      width: 190px;
+      height: 190px;
+      background: var(--sky);
+      bottom: 4px;
+      left: 8px;
+      opacity: 0.82;
+      filter: blur(2px);
+    }
+
+    .phone-frame {
+      position: relative;
+      z-index: 1;
+      width: min(360px, 100%);
+      background: var(--surface);
+      border: 2.5px solid var(--ink);
+      border-radius: 36px;
+      padding: 14px;
+      box-shadow: 0 12px 0 var(--ink), var(--shadow-soft);
+      transform: rotate(1.4deg);
+      transition: transform 0.28s ease;
+    }
+
+    .phone-frame:hover {
+      transform: rotate(0deg) translateY(-3px);
+    }
+
+    .phone-notch {
+      width: 84px;
+      height: 20px;
+      background: var(--ink);
+      border-radius: var(--radius-pill);
+      margin: 0 auto 14px;
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px 12px;
+      border-bottom: 1.5px dashed var(--line);
+      margin-bottom: 14px;
+    }
+
+    .chat-agent {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 900;
+      font-size: 0.96rem;
+    }
+
+    .chat-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--lavender);
+      border: 1.5px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+    }
+
+    .chat-mode {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      background: var(--lime);
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 3px 9px;
+    }
+
+    .chat-body {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .bubble {
+      border-radius: 20px;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      border: 1.5px solid var(--ink);
+    }
+
+    .bubble--user {
+      align-self: flex-end;
+      background: var(--cream-card);
+      max-width: 88%;
+      border-bottom-right-radius: 6px;
+    }
+
+    .garment-thumb {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .garment-icon {
+      width: 52px;
+      height: 52px;
+      flex: 0 0 auto;
+      border-radius: 12px;
+      background: var(--sky);
+      border: 1.5px solid var(--ink);
+      display: grid;
+      place-items: center;
+    }
+
+    .garment-meta {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      line-height: 1.35;
+    }
+
+    .garment-meta strong {
+      display: block;
+      color: var(--ink);
+      font-size: 0.88rem;
+    }
+
+    .bubble--agent {
+      align-self: flex-start;
+      background: var(--lime);
+      max-width: 94%;
+      border-bottom-left-radius: 6px;
+    }
+
+    .draft-card {
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+
+    .draft-title {
+      font-weight: 900;
+      font-size: 0.9rem;
+      margin: 0 0 6px;
+    }
+
+    .draft-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .draft-chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--lavender);
+      border: 1px solid var(--ink);
+    }
+
+    .draft-chip--sky {
+      background: var(--sky);
+    }
+
+    .draft-chip--tang {
+      background: var(--tangerine);
+    }
+
+    .chat-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .chat-status span:last-child {
+      color: var(--lime);
+      font-family: "Plus Jakarta Sans", "Zen Maru Gothic", sans-serif;
+    }
+
+    .float-sticker {
+      position: absolute;
+      z-index: 2;
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 7px 13px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      box-shadow: 0 4px 0 var(--ink);
+      white-space: nowrap;
+    }
+
+    .float-sticker--top {
+      top: 10px;
+      left: 0;
+      background: var(--tangerine);
+      transform: rotate(-7deg);
+    }
+
+    .float-sticker--bottom {
+      bottom: 12px;
+      right: 0;
+      background: var(--lavender);
+      transform: rotate(5deg);
+    }
+
+    /* Editorial Ribbon */
+    .ribbon {
+      margin: 26px 0 48px;
+      padding: 14px 0;
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      overflow: hidden;
+    }
+
+    .ribbon-track {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 26px;
+      font-weight: 900;
+      font-size: 0.96rem;
+      letter-spacing: 0.04em;
+    }
+
+    .ribbon-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .ribbon-star {
+      color: var(--lime);
+      font-size: 1.05rem;
+    }
+
+    /* Section Headings */
+    .section {
+      padding: 28px 0 56px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+      max-width: 680px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-self: flex-start;
+      align-items: center;
+      gap: 6px;
+      font-family: "Plus Jakarta Sans", "Zen Maru Gothic", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 5px 13px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 1.04rem;
+      font-weight: 500;
+    }
+
+    /* 4 Value Props Bento Grid */
+    .bento {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-xl);
+      padding: 28px 26px 26px;
+      box-shadow: 0 7px 0 var(--ink);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 11px 0 var(--ink);
+    }
+
+    .card--lime {
+      background: var(--lime);
+    }
+
+    .card--lavender {
+      background: var(--lavender);
+    }
+
+    .card--sky {
+      background: var(--sky);
+    }
+
+    .card--tangerine {
+      background: var(--tangerine);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      display: grid;
+      place-items: center;
+    }
+
+    .card-tag {
+      font-family: "Plus Jakarta Sans", "Zen Maru Gothic", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 5px 12px;
+    }
+
+    .card-title {
+      margin: 0 0 10px;
+      font-size: clamp(1.32rem, 2.4vw, 1.58rem);
+      font-weight: 900;
+      line-height: 1.28;
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink);
+      opacity: 0.9;
+    }
+
+    .card-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mini-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 5px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    /* Editorial Story / Flow Panel */
+    .flow-panel {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-xl);
+      padding: 32px 26px;
+      box-shadow: 0 7px 0 var(--ink);
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .flow-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--bg);
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+    }
+
+    .flow-num {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--lime);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .flow-step strong {
+      display: block;
+      font-size: 1.02rem;
+      font-weight: 900;
+      margin-bottom: 2px;
+    }
+
+    .flow-step span {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+
+    /* Closing Banner */
+    .closing {
+      margin: 18px 0 36px;
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: var(--radius-xl);
+      padding: 44px 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .closing::before,
+    .closing::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .closing::before {
+      width: 180px;
+      height: 180px;
+      background: rgba(200, 240, 96, 0.16);
+      top: -60px;
+      left: -40px;
+    }
+
+    .closing::after {
+      width: 210px;
+      height: 210px;
+      background: rgba(221, 212, 255, 0.14);
+      bottom: -80px;
+      right: -40px;
+    }
+
+    .closing-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 580px;
+      margin-inline: auto;
+    }
+
+    .closing-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--lime);
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 6px 15px;
+      font-family: "Plus Jakarta Sans", "Zen Maru Gothic", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .closing h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.8rem, 4.2vw, 2.7rem);
+      font-weight: 900;
+      line-height: 1.22;
+    }
+
+    .closing p {
+      margin: 0;
+      color: rgba(251, 248, 243, 0.82);
+      font-size: 1.02rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 18px 0 44px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .footer-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-pill);
+      padding: 9px 20px;
+    }
+
+    /* Responsive */
+    @media (min-width: 680px) {
+      .nav-link {
+        display: inline-flex;
+      }
+
+      .bento {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .flow-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .float-sticker--top {
+        left: 20px;
+      }
+
+      .float-sticker--bottom {
+        right: 20px;
+      }
+    }
+
+    @media (min-width: 940px) {
+      .hero {
+        padding: 52px 0 58px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 44px;
+      }
+
+      .flow-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .float-sticker--top {
+        left: -6px;
+      }
+
+      .float-sticker--bottom {
+        right: -6px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="header-inner">
+        <a class="wordmark" href="#top" aria-label="衣賴 YILAI">
+          <span class="wordmark-badge" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+              <path d="M11.5 10.2C11.5 7.4 13.5 5.6 16 5.6C18.5 5.6 20.5 7.4 20.5 10.2C20.5 11.9 19.6 13.1 17.9 13.9L16 14.8L6.8 22.1C5.7 23 6.3 24.8 7.7 24.8H24.3C25.7 24.8 26.3 23 25.2 22.1L16 14.8" stroke="#181918" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="24" cy="8.5" r="2.1" fill="#181918" />
+            </svg>
+          </span>
+          <span class="wordmark-text">
+            <span class="wordmark-zh">衣賴</span>
+            <span class="wordmark-en">YILAI</span>
+          </span>
+        </a>
+
+        <nav class="header-nav" aria-label="頁面導覽">
+          <a class="nav-link" href="#features">為什麼好用</a>
+          <a class="nav-link" href="#flow">怎麼玩</a>
+          <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Coming soon</span>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">✦ 給穿搭控和你的 AI Agent 的二手衣市集</div>
+          <h1 class="hero-title">
+            衣櫃大小事，<br />
+            <span class="hero-highlight">賴給 Agent</span> 就好
+          </h1>
+          <p class="hero-lead">
+            衣服穿不到不用再拖著不上架。拍張照丟給平常陪你聊天的 Agent，文案、定價、議價到出貨查詢它幫你打點，成交後金流託管保管、拿代碼到超商就能寄。
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#features">看看怎麼省力 <span aria-hidden="true">↓</span></a>
+            <span class="btn-chip">7-11 ／ 全家店到店</span>
+          </div>
+          <div class="agent-tags" aria-label="支援的介面與夥伴">
+            <span>自由搭配</span>
+            <span class="agent-pill">Muse</span>
+            <span class="agent-pill">Grok</span>
+            <span class="agent-pill">MCP</span>
+            <span class="agent-pill">Connector</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="對話式上架示意">
+          <div class="blob blob--1" aria-hidden="true"></div>
+          <div class="blob blob--2" aria-hidden="true"></div>
+          <div class="float-sticker float-sticker--top">免自己打字 ✨</div>
+          <div class="float-sticker float-sticker--bottom">託管安心收款 ✓</div>
+
+          <div class="phone-frame">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="chat-header">
+              <div class="chat-agent">
+                <span class="chat-avatar" aria-hidden="true">✦</span>
+                <span>你的 Agent</span>
+              </div>
+              <span class="chat-mode">YILAI MCP</span>
+            </div>
+            <div class="chat-body">
+              <div class="bubble bubble--user">
+                <div class="garment-thumb">
+                  <div class="garment-icon" aria-hidden="true">
+                    <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                      <path d="M11 6L16 9.5L21 6L26 9.5L23.5 14.5L21 13.5V26H11V13.5L8.5 14.5L6 9.5L11 6Z" fill="#FBF8F3" stroke="#181918" stroke-width="2" stroke-linejoin="round" />
+                      <path d="M16 9.5V26" stroke="#181918" stroke-width="1.6" stroke-dasharray="2.5 2.5" />
+                    </svg>
+                  </div>
+                  <div class="garment-meta">
+                    <strong>隨手拍了一張照片</strong>
+                    這件牛仔外套很少穿，幫我丟衣賴
+                  </div>
+                </div>
+                幫我寫好文案、抓個合理價就上架～
+              </div>
+
+              <div class="bubble bubble--agent">
+                <strong>搞定！草稿準備好了</strong>
+                <div class="draft-card">
+                  <p class="draft-title">水洗復古寬版牛仔外套</p>
+                  <div class="draft-chips">
+                    <span class="draft-chip">中性版型</span>
+                    <span class="draft-chip draft-chip--sky">近全新</span>
+                    <span class="draft-chip draft-chip--tang">已帶入建議定價</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="chat-status">
+                <span>確認上架後自動支援議價與寄件通知</span>
+                <span>Ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ribbon" aria-hidden="true">
+      <div class="wrap ribbon-track">
+        <span class="ribbon-item"><span class="ribbon-star">✦</span> 拍照丟給 Agent</span>
+        <span class="ribbon-item"><span class="ribbon-star">✦</span> 文案定價自動生</span>
+        <span class="ribbon-item"><span class="ribbon-star">✦</span> MCP 開放串接</span>
+        <span class="ribbon-item"><span class="ribbon-star">✦</span> 金流託管更安心</span>
+        <span class="ribbon-item"><span class="ribbon-star">✦</span> 超商店到店寄件</span>
+      </div>
+    </div>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-kicker">Why YILAI</span>
+          <h2 class="section-title">賣衣服不該像在填表單</h2>
+          <p class="section-sub">把繁瑣的整理、溝通、收款和寄件，全都變成你順口交代的一句話。</p>
+        </div>
+
+        <div class="bento">
+          <article class="card card--lime">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                  <rect x="3" y="7" width="22" height="16" rx="4.5" stroke="#181918" stroke-width="2.2" />
+                  <circle cx="14" cy="15" r="4" stroke="#181918" stroke-width="2.2" />
+                  <path d="M9.5 7L11 4.5H17L18.5 7" stroke="#181918" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <span class="card-tag">01 · List by Chat</span>
+            </div>
+            <div>
+              <h3 class="card-title">拍照丟給你的 Agent，不用自己打字</h3>
+              <p class="card-desc">
+                拍照丟給你的 Agent（Muse、Grok 都行），它幫你寫文案、定價、上架——不用自己打字。
+              </p>
+            </div>
+            <div class="card-pills">
+              <span class="mini-pill">自動寫文案</span>
+              <span class="mini-pill">建議定價</span>
+              <span class="mini-pill">Muse / Grok</span>
+            </div>
+          </article>
+
+          <article class="card card--lavender">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                  <path d="M9 10L5 14L9 18" stroke="#181918" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M19 10L23 14L19 18" stroke="#181918" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M15.8 7.5L12.2 20.5" stroke="#181918" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span class="card-tag">02 · Agent-friendly</span>
+            </div>
+            <div>
+              <h3 class="card-title">開放給 Agent，搜尋議價都能叫它做</h3>
+              <p class="card-desc">
+                Agent-friendly：MCP 介面與 connector 開放，搜尋、議價、出貨查詢都能叫 Agent 做。
+              </p>
+            </div>
+            <div class="card-pills">
+              <span class="mini-pill">MCP 介面</span>
+              <span class="mini-pill">Connector</span>
+              <span class="mini-pill">搜尋・議價・查貨</span>
+            </div>
+          </article>
+
+          <article class="card card--sky">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                  <path d="M14 4L22 7.2V13.4C22 18.6 18.6 22.3 14 24C9.4 22.3 6 18.6 6 13.4V7.2L14 4Z" stroke="#181918" stroke-width="2.2" stroke-linejoin="round" />
+                  <path d="M10.5 14L13 16.5L17.8 11.5" stroke="#181918" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <span class="card-tag">03 · Escrow</span>
+            </div>
+            <div>
+              <h3 class="card-title">金流託管，買賣雙方都放心</h3>
+              <p class="card-desc">
+                金流託管：買家付款先保管，確認收貨才撥款給賣家。
+              </p>
+            </div>
+            <div class="card-pills">
+              <span class="mini-pill">付款先保管</span>
+              <span class="mini-pill">確認收貨再撥款</span>
+            </div>
+          </article>
+
+          <article class="card card--tangerine">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                  <path d="M4.5 9.5L14 4.5L23.5 9.5V18.5L14 23.5L4.5 18.5V9.5Z" stroke="#181918" stroke-width="2.2" stroke-linejoin="round" />
+                  <path d="M4.5 9.5L14 14.5L23.5 9.5" stroke="#181918" stroke-width="2.2" stroke-linejoin="round" />
+                  <path d="M14 14.5V23.5" stroke="#181918" stroke-width="2.2" />
+                </svg>
+              </div>
+              <span class="card-tag">04 · Convenience Store</span>
+            </div>
+            <div>
+              <h3 class="card-title">超商店到店，出門順路就能寄</h3>
+              <p class="card-desc">
+                超商店到店寄件：成交後拿寄件代碼到 7-11／全家就能寄。
+              </p>
+            </div>
+            <div class="card-pills">
+              <span class="mini-pill">寄件代碼</span>
+              <span class="mini-pill">7-11</span>
+              <span class="mini-pill">全家</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="flow" style="padding-top: 8px;">
+      <div class="wrap">
+        <div class="flow-panel">
+          <div class="section-head" style="margin-bottom: 6px;">
+            <span class="section-kicker">How it flows</span>
+            <h2 class="section-title">從衣櫃到下一位主人，就是這麼順</h2>
+          </div>
+          <div class="flow-grid">
+            <div class="flow-step">
+              <span class="flow-num">1</span>
+              <div>
+                <strong>拍一張照</strong>
+                <span>隨手丟給你常用的 Agent，不用想標題。</span>
+              </div>
+            </div>
+            <div class="flow-step">
+              <span class="flow-num">2</span>
+              <div>
+                <strong>Agent 幫你上架</strong>
+                <span>文案、分類與定價整理好，點頭就發佈。</span>
+              </div>
+            </div>
+            <div class="flow-step">
+              <span class="flow-num">3</span>
+              <div>
+                <strong>託管安心成交</strong>
+                <span>搜尋與議價都能交給 Agent，款項先保管。</span>
+              </div>
+            </div>
+            <div class="flow-step">
+              <span class="flow-num">4</span>
+              <div>
+                <strong>超商寄件撥款</strong>
+                <span>拿代碼到 7-11／全家寄出，確認收貨即撥款。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="closing">
+        <div class="closing-inner">
+          <span class="closing-badge">衣賴 YILAI · Coming soon</span>
+          <h2>衣櫃準備好了嗎？</h2>
+          <p>把那些還很好看的衣服留給下一套穿搭，大小事就賴給你的 Agent。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-line">
+        <span>衣賴 YILAI</span>
+        <span aria-hidden="true">·</span>
+        <span>Coming soon</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
