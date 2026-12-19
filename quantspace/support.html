@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support — Quant Space</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><span class="qs">Quant</span> Space</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </header>
+  <main>
+    <h1 class="page">Support</h1>
+    <p class="meta">Canonical URL: tautiu.dev/quantspace/support</p>
+
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="card">
+      <h3>Does Quant Space collect or send my data anywhere?</h3>
+      <p>No. The App has no servers, no accounts, and no analytics. Rules, logs, and settings live only on your Mac; credentials are stored in the macOS Keychain. See the <a href="privacy.html">Privacy Policy</a>.</p>
+    </div>
+
+    <div class="card">
+      <h3>How do rules get created?</h3>
+      <p>You write rules yourself in the Rule Editor, or your own coding agent creates them through the App's local MCP interface. That interface listens only on 127.0.0.1 (your own machine) and is protected by a bearer token stored in your Keychain.</p>
+    </div>
+
+    <div class="card">
+      <h3>Can the App place trades on its own?</h3>
+      <p>No. Live order placement is locked off globally in this version — the App evaluates rules in dry-run mode only (alerts and logs). If live trading is ever enabled in a future version, every order will require your explicit approval (e.g., via Telegram) before it is sent.</p>
+    </div>
+
+    <div class="card">
+      <h3>Which brokerage accounts are supported?</h3>
+      <p>Optionally, you can sign in with your own Robinhood account (OAuth) to view quotes and your portfolio inside the App. The connection uses your account and your token; Quant Space never sees or stores your Robinhood password.</p>
+    </div>
+
+    <div class="card">
+      <h3>Where is my data stored, and how do I delete it?</h3>
+      <p>Everything is in the App's local data directory on your Mac. Deleting the App and its data directory removes it. Keychain items can be removed from Keychain Access or from within the App's settings.</p>
+    </div>
+
+    <h2>Contact</h2>
+    <p>Still need help? Email <a href="mailto:heh@muse.ai">heh@muse.ai</a> and include your macOS version and a description of the issue. Please do not send credentials, tokens, or account details.</p>
+  </main>
+  <footer>
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+    <br><br>© 2026 Hungen Hsieh
+  </footer>
+</div>
+</body>
+</html>

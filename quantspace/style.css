@@ -1,0 +1,60 @@
+:root {
+  --navy: #060d1a;
+  --navy-2: #0a1626;
+  --teal: #33bbc7;
+  --teal-2: #5fcade;
+  --teal-3: #11a9bc;
+  --text: #e8eef4;
+  --muted: #9db2c6;
+  --border: #1b2f47;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--navy);
+  color: var(--text);
+  font-family: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--teal-2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+header { padding: 28px 0 8px; }
+.logo {
+  font-weight: 900; font-size: 22px; letter-spacing: -0.02em; color: var(--text);
+}
+.logo .qs {
+  background: linear-gradient(135deg, var(--teal-2), var(--teal) 55%, var(--teal-3));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+nav { margin-top: 10px; font-size: 14px; }
+nav a { margin-right: 18px; color: var(--muted); }
+nav a:hover { color: var(--teal-2); text-decoration: none; }
+main { padding: 32px 0 56px; }
+.hero { padding: 48px 0 24px; }
+.hero h1 {
+  font-size: 40px; line-height: 1.15; font-weight: 900; letter-spacing: -0.02em; margin: 0 0 16px;
+}
+.hero h1 .grad {
+  background: linear-gradient(90deg, var(--teal-2), var(--teal), var(--teal-3));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero p { font-size: 18px; color: var(--muted); margin: 0 0 28px; }
+.card {
+  background: var(--navy-2); border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px 22px; margin: 14px 0;
+}
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+h1.page { font-size: 30px; font-weight: 900; letter-spacing: -0.02em; margin: 8px 0 4px; }
+h2 { font-size: 19px; margin: 28px 0 8px; }
+p, li { font-size: 15.5px; }
+.meta { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+ul { padding-left: 20px; }
+li { margin: 4px 0; }
+footer {
+  border-top: 1px solid var(--border); padding: 22px 0 34px;
+  color: var(--muted); font-size: 13.5px;
+}
+footer a { color: var(--muted); margin-right: 16px; }
