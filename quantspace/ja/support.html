@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サポート — Quant Space</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><span class="qs">Quant</span> Space</div>
+    <nav>
+      <a href="index.html">ホーム</a>
+      <a href="support.html">サポート</a>
+      <a href="privacy.html">プライバシー</a>
+      <a href="terms.html">規約</a>
+    </nav>
+    <nav class="langbar" aria-label="Language">
+      <a href="../support.html">English</a>
+      <a href="../zh-Hant/support.html">繁體中文</a>
+      <a href="../zh-Hans/support.html">简体中文</a>
+      <a href="support.html" class="active">日本語</a>
+      <a href="../ko/support.html">한국어</a>
+    </nav>
+  </header>
+  <main>
+    <h1 class="page">サポート</h1>
+    <p class="meta">Canonical URL: tautiu.dev/quantspace/ja/support</p>
+
+    <h2>よくある質問</h2>
+
+    <div class="card">
+      <h3>Quant Space は私のデータを収集したり、どこかに送信したりしますか？</h3>
+      <p>いいえ。本アプリにはサーバーも、アカウントも、分析ツールもありません。ルール、ログ、設定はあなたの Mac にのみ保存され、認証情報は macOS キーチェーンに保存されます。詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+    </div>
+
+    <div class="card">
+      <h3>ルールはどのように作成されますか？</h3>
+      <p>ルールエディタでご自身で作成することも、あなた自身のコーディングエージェントが本アプリのローカル MCP インターフェース経由で作成することもできます。このインターフェースは 127.0.0.1（ご自身のマシン）でのみ待ち受けし、キーチェーンに保存された Bearer トークンで保護されています。</p>
+    </div>
+
+    <div class="card">
+      <h3>アプリが勝手に取引を行うことはありますか？</h3>
+      <p>いいえ。このバージョンではライブ注文機能は全体でロックされています。本アプリはドライラン（シミュレーション）モードでのみルールを評価します（アラートとログのみ）。将来のバージョンでライブ取引が有効化される場合でも、すべての注文は送信前にあなたの明示的な承認（例：Telegram 経由）が必要になります。</p>
+    </div>
+
+    <div class="card">
+      <h3>対応している証券口座は何ですか？</h3>
+      <p>ご自身の Robinhood アカウント（OAuth）でサインインすると、アプリ内で相場情報とポートフォリオを表示できます。この接続にはあなたのアカウントとトークンが使用されます。Quant Space があなたの Robinhood のパスワードを見ることも保存することもありません。</p>
+    </div>
+
+    <div class="card">
+      <h3>データはどこに保存されますか？また、削除方法は？</h3>
+      <p>すべてあなたの Mac 上の本アプリのローカルデータディレクトリに保存されます。アプリとそのデータディレクトリを削除すれば、データも削除されます。キーチェーンの項目は「キーチェーンアクセス」またはアプリの設定から削除できます。</p>
+    </div>
+
+    <h2>お問い合わせ</h2>
+    <p>まだお困りですか？macOS のバージョンと問題の内容を添えて、<a href="mailto:heh@muse.ai">heh@muse.ai</a> までメールでお問い合わせください。認証情報、トークン、アカウント情報は送らないでください。</p>
+  </main>
+  <footer>
+    <a href="support.html">サポート</a>
+    <a href="privacy.html">プライバシーポリシー</a>
+    <a href="terms.html">利用規約</a>
+    <br><br>© 2026 Hungen Hsieh
+  </footer>
+</div>
+</body>
+</html>

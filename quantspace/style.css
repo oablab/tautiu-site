@@ -58,3 +58,13 @@ footer {
   color: var(--muted); font-size: 13.5px;
 }
 footer a { color: var(--muted); margin-right: 16px; }
+
+.langbar { margin-top: 6px; font-size: 13px; }
+.langbar a { margin-right: 14px; color: var(--muted); }
+.langbar a:hover { color: var(--teal-2); text-decoration: none; }
+.langbar a.active { color: var(--teal-2); font-weight: 700; }
+.notice {
+  border: 1px solid var(--border); border-left: 3px solid var(--teal);
+  background: var(--navy-2); border-radius: 8px;
+  padding: 10px 14px; font-size: 14px; color: var(--muted); margin: 0 0 20px;
+}

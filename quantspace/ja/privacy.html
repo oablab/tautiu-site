@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プライバシーポリシー — Quant Space</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><span class="qs">Quant</span> Space</div>
+    <nav>
+      <a href="index.html">ホーム</a>
+      <a href="support.html">サポート</a>
+      <a href="privacy.html">プライバシー</a>
+      <a href="terms.html">規約</a>
+    </nav>
+    <nav class="langbar" aria-label="Language">
+      <a href="../privacy.html">English</a>
+      <a href="../zh-Hant/privacy.html">繁體中文</a>
+      <a href="../zh-Hans/privacy.html">简体中文</a>
+      <a href="privacy.html" class="active">日本語</a>
+      <a href="../ko/privacy.html">한국어</a>
+    </nav>
+  </header>
+  <main>
+    <p class="notice">本翻訳は参考用です。相違がある場合は英語版が優先されます。</p>
+    <h1 class="page">プライバシーポリシー</h1>
+    <p class="meta">Quant Space · 開発者：Hungen Hsieh · お問い合わせ：<a href="mailto:heh@muse.ai">heh@muse.ai</a><br>
+    Canonical URL: tautiu.dev/quantspace/ja/privacy</p>
+
+    <p>Quant Space は macOS 向けのローカルサンドボックス実行ランタイムであり、あなたのデータがあなたの Mac に留まるよう設計されています。本ポリシーでは、本アプリが情報に対して行うこと、行わないことを説明します。</p>
+
+    <h2>1. データは収集しません</h2>
+    <p>Quant Space には、<strong>開発者が運営するサーバーはなく</strong>、ユーザーアカウントもなく、分析・広告・トラッキング SDK も含まれていません。当社は個人データを収集、送信、販売、共有することはありません。アプリ内でのあなたの操作が当社に送信されることはありません。</p>
+
+    <h2>2. あなたの Mac にローカル保存されるデータ</h2>
+    <p>以下は、あなたのデバイス上の本アプリのローカルデータディレクトリにのみ保存され、あなたの管理下にあります：</p>
+    <ul>
+      <li>あなたが作成したルール、その設定、スケジューラの状態</li>
+      <li>ローカルの実行ログ</li>
+      <li>アプリの設定</li>
+    </ul>
+    <p>このデータは、あなた自身がエクスポートまたはバックアップしない限り、あなたの Mac から出ることはありません。アプリとそのデータディレクトリを削除すれば、データも削除されます。</p>
+
+    <h2>3. macOS キーチェーン内の認証情報</h2>
+    <p>オプションのサービスに接続することを選択した場合、本アプリは関連するトークンをあなたのデバイス上の <strong>macOS キーチェーン</strong>に保存します：</p>
+    <ul>
+      <li>本アプリのローカル MCP インターフェースを保護する Bearer トークン（このインターフェースは 127.0.0.1、すなわちご自身のマシンでのみ待ち受けします）</li>
+      <li>サインインした場合のあなたの Robinhood OAuth トークン</li>
+      <li>Telegram 承認を有効にした場合の、あなた自身の Telegram Bot トークン</li>
+    </ul>
+    <p>これらの認証情報が当社に送信されることは決してなく、以下に記載するとおり、その認証情報が属するサービス以外の第三者に送信されることもありません。</p>
+
+    <h2>4. オプションのサードパーティサービス（あなたのアカウント、あなたの選択）</h2>
+    <p>本アプリは、あなたが有効にすることを選択した場合にのみ、<strong>あなた自身のアカウントを使って</strong>サービスに接続します：</p>
+    <ul>
+      <li><strong>Robinhood。</strong>ご自身の Robinhood アカウントで OAuth サインインすると、本アプリはあなたの Mac から Robinhood の API と直接通信し、相場情報とポートフォリオ情報を取得します。Robinhood が収集するデータやその処理方法を含め、あなたと Robinhood との関係は、Robinhood 自身の規約およびプライバシーポリシーに準拠します。当社がこのデータを受け取ることはありません。</li>
+      <li><strong>Telegram。</strong>Telegram 承認を有効にすると、本アプリはあなたが作成して提供した Telegram Bot トークンを使用し、あなたが指定したチャットに承認リクエストを送信します。メッセージは、あなた自身のボットとアカウントのもとで、あなたの Mac と Telegram の間でやり取りされ、Telegram の規約およびプライバシーポリシーに準拠します。</li>
+    </ul>
+    <p>本アプリは、データ収集を目的として他のネットワーク接続を行うことはありません。</p>
+
+    <h2>5. 子どものプライバシー</h2>
+    <p>Quant Space は子どもを対象としたアプリではなく、金融ツールアプリです。また、本アプリはデータを収集しないため、子どもを含むいかなる人からも、意図して情報を収集することはありません。</p>
+
+    <h2>6. 本ポリシーの変更</h2>
+    <p>本ポリシーが変更される場合、更新版は新しい発効日とともに本ページに掲載されます。本アプリのデータ取り扱いに関する重大な変更は、発効前または発効時に本ページに反映されます。</p>
+
+    <h2>7. お問い合わせ</h2>
+    <p>本ポリシーに関するご質問は、<a href="mailto:heh@muse.ai">heh@muse.ai</a> までご連絡ください。</p>
+  </main>
+  <footer>
+    <a href="support.html">サポート</a>
+    <a href="privacy.html">プライバシーポリシー</a>
+    <a href="terms.html">利用規約</a>
+    <br><br>© 2026 Hungen Hsieh
+  </footer>
+</div>
+</body>
+</html>
