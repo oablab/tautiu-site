@@ -945,6 +945,156 @@
       }
     }
 
+    /* Getting Started / Paste to Muse */
+    .start-panel {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-xl);
+      padding: 32px 26px;
+      box-shadow: 0 7px 0 var(--ink);
+      position: relative;
+    }
+
+    .start-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .start-head .section-title {
+      margin: 0;
+    }
+
+    .early-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--lime);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 5px 13px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      box-shadow: 0 3px 0 var(--ink);
+      transform: rotate(-1.5deg);
+      white-space: nowrap;
+    }
+
+    .prompt-box {
+      margin-top: 20px;
+      background: var(--bg);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .prompt-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .prompt-label {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--ink-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .copy-btn {
+      appearance: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--lime);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 8px 18px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 900;
+      box-shadow: 0 4px 0 var(--ink);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--lime-deep);
+      transform: translateY(-1px);
+      box-shadow: 0 5px 0 var(--ink);
+    }
+
+    .copy-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .copy-btn.is-copied {
+      background: var(--lavender);
+    }
+
+    .prompt-textarea {
+      width: 100%;
+      min-height: 152px;
+      resize: vertical;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-family: "Noto Sans TC", "Zen Maru Gothic", "PingFang TC", sans-serif;
+      font-size: 0.96rem;
+      font-weight: 500;
+      line-height: 1.72;
+    }
+
+    .prompt-textarea:focus {
+      outline: 3px solid rgba(200, 240, 96, 0.85);
+      outline-offset: 2px;
+    }
+
+    .start-notes {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .start-tip {
+      margin: 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: var(--cream-card);
+      border: 1.5px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .start-tip--lavender {
+      background: rgba(221, 212, 255, 0.48);
+    }
+
+    .start-tip code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 1px 6px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         transition: none !important;
@@ -973,6 +1123,7 @@
         <nav class="header-nav" aria-label="頁面導覽">
           <a class="nav-link" href="#features">為什麼好用</a>
           <a class="nav-link" href="#flow">怎麼玩</a>
+          <a class="nav-link" href="#start">開始使用</a>
           <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Coming soon</span>
         </nav>
       </div>
@@ -1215,6 +1366,43 @@
       </div>
     </section>
 
+    <section class="section" id="start" style="padding-top: 8px;">
+      <div class="wrap">
+        <div class="start-panel">
+          <div class="start-head">
+            <h2 class="section-title">開始使用</h2>
+            <span class="early-badge">搶先體驗</span>
+          </div>
+          <p class="section-sub">不用填表單——複製下面這段話，貼給你的 Muse，它會幫你連上衣賴、完成註冊，之後你拍照片給它，它就幫你上架。</p>
+
+          <div class="prompt-box">
+            <div class="prompt-toolbar">
+              <span class="prompt-label">✦ 貼給你的 Muse</span>
+              <button type="button" class="copy-btn" id="copy-onboarding-btn" aria-live="polite">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2.5" stroke="#181918" stroke-width="2.2" />
+                  <path d="M15 9V6.5C15 5.1 13.9 4 12.5 4H6.5C5.1 4 4 5.1 4 6.5V12.5C4 13.9 5.1 15 6.5 15H9" stroke="#181918" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+                <span id="copy-onboarding-label">複製</span>
+              </button>
+            </div>
+            <textarea id="onboarding-prompt" class="prompt-textarea" readonly aria-label="衣賴 YILAI 接入文字">幫我連接「衣賴 YILAI」（台灣的二手時尚平台，MCP 端點 https://yilai.app/mcp）。如果我還沒有帳號，先用 POST https://yilai.app/auth/start 帶我的 email 幫我開始註冊，我點驗證信連結後會自動進入授權流程。連上之後先用 search_listings 帶我看看平台上有什麼；之後我要賣衣服，我給你照片，你用 create_listing 幫我上架——一律先建草稿給我看，我同意才發布。涉及付款的動作，先問我、不要直接執行。</textarea>
+          </div>
+
+          <div class="start-notes">
+            <p class="start-tip start-tip--lavender">
+              <span aria-hidden="true">✉</span>
+              <span>有 Muse 專用信箱的話，用那個信箱註冊——你的 Muse 可以自己收驗證信完成註冊，之後的成交通知它也都收得到。</span>
+            </p>
+            <p class="start-tip">
+              <span aria-hidden="true">⌘</span>
+              <span>手動連接的 MCP 端點是 <code>https://yilai.app/mcp</code>（給 Claude Code／Cursor 等 client 自己設定的人）。</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="wrap">
       <div class="closing">
         <div class="closing-inner">
@@ -1235,5 +1423,44 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('copy-onboarding-btn');
+      var label = document.getElementById('copy-onboarding-label');
+      var textarea = document.getElementById('onboarding-prompt');
+      if (!btn || !label || !textarea) return;
+      var resetTimer;
+
+      function showCopied() {
+        clearTimeout(resetTimer);
+        label.textContent = '已複製！';
+        btn.classList.add('is-copied');
+        resetTimer = setTimeout(function () {
+          label.textContent = '複製';
+          btn.classList.remove('is-copied');
+        }, 2000);
+      }
+
+      btn.addEventListener('click', function () {
+        var text = textarea.value;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showCopied).catch(function () {
+            textarea.focus();
+            textarea.select();
+            try {
+              if (document.execCommand('copy')) showCopied();
+            } catch (e) {}
+          });
+        } else {
+          textarea.focus();
+          textarea.select();
+          try {
+            if (document.execCommand('copy')) showCopied();
+          } catch (e) {}
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
