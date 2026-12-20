@@ -46,6 +46,7 @@
       scroll-behavior: smooth;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
     }
 
     body {
@@ -57,7 +58,7 @@
       color: var(--ink);
       font-family: "Zen Maru Gothic", "Noto Sans TC", "PingFang TC", "Hiragino Maru Gothic ProN", "Microsoft JhengHei", sans-serif;
       line-height: 1.65;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     .wrap {
@@ -72,6 +73,8 @@
       gap: 10px;
       text-decoration: none;
       color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .wordmark-badge {
@@ -258,6 +261,72 @@
       padding: 5px 8px;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-gear-icon {
+      width: 14px;
+      height: 14px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    @media (max-width: 480px) {
+      .header-inner {
+        padding: 8px 10px 8px 12px;
+        gap: 8px;
+      }
+      .wordmark {
+        gap: 7px;
+      }
+      .wordmark-badge {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+      }
+      .wordmark-zh {
+        font-size: 1.15rem;
+      }
+      .wordmark-en {
+        display: none;
+      }
+      .header-nav {
+        gap: 4px;
+        flex-shrink: 0;
+      }
+      .nav-auth-slot {
+        gap: 4px;
+      }
+      .nav-user-pill {
+        padding: 2px;
+        border-width: 0;
+        background: transparent;
+        max-width: none;
+      }
+      .nav-user-avatar {
+        width: 28px;
+        height: 28px;
+        font-size: 0.78rem;
+      }
+      .nav-user-handle {
+        display: none;
+      }
+      .nav-settings-label {
+        display: none;
+      }
+      .nav-mini-link {
+        padding: 6px;
+        border-radius: 999px;
+      }
+      .nav-logout-btn {
+        padding: 5px 7px;
+        font-size: 0.72rem;
+      }
+      .auth-btn {
+        padding: 5px 12px;
+        font-size: 0.8rem;
+        flex-shrink: 0;
+      }
     }
 
     .start-login-row {
