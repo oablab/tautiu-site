@@ -171,6 +171,123 @@
       background: var(--cream-card);
     }
 
+    .nav-auth-slot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+    }
+
+    .auth-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--lime);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 2px 0 var(--ink);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .auth-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .nav-user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 3px 9px 3px 4px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--ink);
+      text-decoration: none;
+      max-width: 145px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nav-user-avatar {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 auto;
+      border-radius: 999px;
+      background: var(--lime);
+      border: 1.5px solid var(--ink);
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .nav-mini-link {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 5px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      white-space: nowrap;
+    }
+
+    .nav-logout-btn {
+      appearance: none;
+      font: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-pill);
+      padding: 5px 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .start-login-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+
+    .start-login-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--ink);
+      color: var(--lime);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 10px 20px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 3px 0 rgba(24, 25, 24, 0.25);
+    }
+
+    .start-login-hint {
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -1166,7 +1283,7 @@
           <a class="nav-link" href="#features">為什麼好用</a>
           <a class="nav-link" href="#flow">怎麼玩</a>
           <a class="nav-link" href="#start">開始使用</a>
-          <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Coming soon</span>
+          <span id="yilai-nav-auth" class="nav-auth-slot"><a class="auth-btn" href="https://yilai.app/login">登入</a></span>
         </nav>
       </div>
     </div>
@@ -1417,6 +1534,11 @@
             <span class="early-badge">搶先體驗</span>
           </div>
           <p class="section-sub">複製下面這段話，貼給你的 Muse，拿到連接連結後在自己的瀏覽器輸入 Email、完成驗證與授權；連上之後拍照片給它，它就幫你上架。</p>
+
+          <div class="start-login-row">
+            <a class="start-login-btn" href="https://yilai.app/login">登入 / 註冊（Email 驗證）</a>
+            <span class="start-login-hint">不用記密碼，輸入 Email 收信驗證即可登入或註冊。</span>
+          </div>
 
           <div class="prompt-box">
             <div class="prompt-toolbar">
