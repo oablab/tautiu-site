@@ -1416,7 +1416,7 @@
             <h2 class="section-title">開始使用</h2>
             <span class="early-badge">搶先體驗</span>
           </div>
-          <p class="section-sub">不用填表單——複製下面這段話，貼給你的 Muse，它會幫你連上衣賴、完成註冊，之後你拍照片給它，它就幫你上架。</p>
+          <p class="section-sub">複製下面這段話，貼給你的 Muse，拿到連接連結後在自己的瀏覽器輸入 Email、完成驗證與授權；連上之後拍照片給它，它就幫你上架。</p>
 
           <div class="prompt-box">
             <div class="prompt-toolbar">
@@ -1429,13 +1429,13 @@
                 <span id="copy-onboarding-label">複製</span>
               </button>
             </div>
-            <textarea id="onboarding-prompt" class="prompt-textarea" readonly aria-label="衣賴 YILAI 接入文字">幫我連接「衣賴 YILAI」（台灣的二手時尚平台，MCP 端點 https://yilai.app/mcp）。如果我還沒有帳號，先用 POST https://yilai.app/auth/start 幫我開始註冊：註冊信箱優先用你自己的 Muse 專用信箱（如果你有的話，例如 xxx@muse.ai）——這樣你能自己收驗證信、用信中的短碼完成驗證，不用等我去點連結；你沒有專用信箱的話，先問我要用哪個 email。連上之後先用 search_listings 帶我看看平台上有什麼；之後我要賣衣服，我給你照片，你用 create_listing 幫我上架——一律先建草稿給我看，我同意才發布。涉及付款的動作，先問我、不要直接執行。</textarea>
+            <textarea id="onboarding-prompt" class="prompt-textarea" readonly aria-label="衣賴 YILAI 接入文字">幫我連接「衣賴 YILAI」（台灣的二手時尚平台，MCP 端點 https://yilai.app/mcp）。請給我 connector 連接連結，我會在自己的瀏覽器輸入 Email、完成驗證與授權；註冊與驗證請不要在你的瀏覽器代辦。連接完成後請驗證連線與我的賣家身份，再用 search_listings 帶我看看平台上有什麼；之後我要賣衣服，我給你照片，你用 create_listing 幫我上架——一律先建草稿給我看，我同意才發布。涉及付款的動作，先問我、不要直接執行。</textarea>
           </div>
 
           <div class="start-notes">
             <p class="start-tip start-tip--lavender">
               <span aria-hidden="true">✉</span>
-              <span>有 Muse 專用信箱的話，用那個信箱註冊——你的 Muse 可以自己收驗證信完成註冊，之後的成交通知它也都收得到。</span>
+              <span>驗證信與成交通知會寄到你的 Muse 信箱（@muse.ai），請在 Muse 信箱裡開啟並完成驗證。</span>
             </p>
             <p class="start-tip">
               <span aria-hidden="true">⌘</span>
