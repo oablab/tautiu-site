@@ -961,6 +961,48 @@
       align-items: center;
       gap: 12px;
       margin-bottom: 12px;
+      padding-right: 128px;
+    }
+
+    .start-panel > .section-sub {
+      padding-right: 128px;
+    }
+
+    .start-jolly {
+      position: absolute;
+      top: -38px;
+      right: 18px;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 2.5px solid var(--ink);
+      background: #fdf9f0;
+      box-shadow: 0 5px 0 var(--ink);
+      transform: rotate(6deg);
+      pointer-events: none;
+      user-select: none;
+      object-fit: cover;
+      z-index: 2;
+    }
+
+    @media (max-width: 640px) {
+      .start-panel {
+        padding: 28px 18px 24px;
+      }
+
+      .start-head,
+      .start-panel > .section-sub {
+        padding-right: 76px;
+      }
+
+      .start-jolly {
+        top: -28px;
+        right: 10px;
+        width: 76px;
+        height: 76px;
+        border-width: 2px;
+        box-shadow: 0 4px 0 var(--ink);
+      }
     }
 
     .start-head .section-title {
@@ -1366,9 +1408,10 @@
       </div>
     </section>
 
-    <section class="section" id="start" style="padding-top: 8px;">
+    <section class="section" id="start" style="padding-top: 44px;">
       <div class="wrap">
         <div class="start-panel">
+          <img class="start-jolly" src="https://tautiu.dev/yilai/jolly.webp" alt="Jolly" width="112" height="112" loading="lazy" decoding="async" />
           <div class="start-head">
             <h2 class="section-title">開始使用</h2>
             <span class="early-badge">搶先體驗</span>
