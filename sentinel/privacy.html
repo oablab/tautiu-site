@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — OAB Sentinel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><span class="qs">OAB</span> Sentinel</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </header>
+  <main>
+    <h1 class="page">Privacy Policy</h1>
+    <p class="meta">OAB Sentinel · Developer: Jiayan Lin · Contact: <a href="mailto:tautiu.dev@gmail.com">tautiu.dev@gmail.com</a><br>
+    Canonical URL: tautiu.dev/sentinel/privacy · Effective Date: December 24, 2026</p>
+
+    <p>OAB Sentinel is an iOS companion client for a self-hosted Sentinel approval gate daemon. It is designed so that your approval workflow stays under your control. This policy explains what the App does and does not do with information.</p>
+
+    <h2>1. We Collect No Data</h2>
+    <p>OAB Sentinel has <strong>no developer-operated cloud backend</strong>, no developer-operated user accounts, and no third-party analytics, advertising, or tracking SDKs. We do not collect, transmit, sell, or share any personal data. Nothing you do in the App is sent to us.</p>
+
+    <h2>2. Face ID, Passkeys, and Device Keys</h2>
+    <ul>
+      <li><strong>Face ID / biometrics:</strong> Handled exclusively on-device by Apple's <code>LocalAuthentication</code> framework. Biometric data never leaves your iPhone and is never accessible to the App or to us.</li>
+      <li><strong>Device signing keys:</strong> Generated and stored on-device in the Secure Enclave / Keychain.</li>
+      <li><strong>Passkeys (WebAuthn):</strong> Managed by Apple's <code>AuthenticationServices</code> framework against your own self-hosted Relying Party endpoint.</li>
+    </ul>
+
+    <h2>3. Offline Demo Mode</h2>
+    <p>The built-in Demo Mode uses strictly fictional sample gate events stored locally inside the App. Demo Mode makes <strong>zero network requests</strong> and uses isolated in-memory preferences and a separate local queue.</p>
+
+    <h2>4. Self-Hosted Server Connections</h2>
+    <p>When you pair OAB Sentinel with your own self-hosted Sentinel daemon (for example over your private Tailnet or HTTPS endpoint), pairing metadata and signed decisions are exchanged solely between your iPhone and the endpoint you configure. We do not operate or inspect your server.</p>
+
+    <h2>5. Data Storage &amp; Deletion</h2>
+    <p>Pairing configuration, local decision history, and preferences are stored only on your device. Deleting the App (or unpairing inside Settings) removes this local data.</p>
+
+    <h2>6. Contact</h2>
+    <p>If you have any questions about this Privacy Policy, email us at <a href="mailto:tautiu.dev@gmail.com">tautiu.dev@gmail.com</a>.</p>
+  </main>
+  <footer>
+    <p>OAB Sentinel · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:tautiu.dev@gmail.com">tautiu.dev@gmail.com</a></p>
+  </footer>
+</div>
+</body>
+</html>
