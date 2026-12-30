@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>隱私權政策 — 小繆打麻將</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px 48px;
+    font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background: #0b3d24; color: #f3f4f6; line-height: 1.7;
+  }
+  main { max-width: 720px; margin: 0 auto; background: #14532d; border-radius: 14px; padding: 24px 22px; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+  h1 { margin: 0 0 6px; font-size: 24px; color: #fde68a; }
+  h2 { margin: 24px 0 8px; font-size: 18px; color: #bbf7d0; border-bottom: 1px solid rgba(187,247,208,.25); padding-bottom: 4px; }
+  p, li { font-size: 15px; color: #f3f4f6; }
+  ul { padding-left: 20px; }
+  a { color: #fde68a; }
+  .meta { font-size: 13px; color: #a7f3d0; margin-bottom: 18px; }
+  .nav { margin-top: 28px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.15); font-size: 14px; display: flex; gap: 16px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<main>
+  <h1>隱私權政策</h1>
+  <p class="meta">適用服務：小繆打麻將（Web / iOS / Android｜Tautiu 團隊）｜最後更新：2026 年 12 月 30 日</p>
+
+  <p>「小繆打麻將」重視您的隱私。本政策說明我們收集哪些資料、如何使用、保存期間，以及您如何刪除帳號與相關資料。</p>
+
+  <h2>一、我們收集的資料</h2>
+  <ul>
+    <li><strong>帳號識別資訊</strong>：您在註冊時自行輸入的顯示名稱（display name）、系統自動產生的帳號 ID，以及用於身分驗證的 Personal Token 雜湊值（SHA-256）。本服務不需要電子郵件、電話號碼或真實姓名。</li>
+    <li><strong>個人頭像（選填）</strong>：若您主動上傳頭像，我們會移除 EXIF 與中繼資料後，將圖片儲存於 Cloudflare R2 物件儲存空間。</li>
+    <li><strong>對局與回放紀錄</strong>：房間號碼、座位、出牌／吃／碰／槓／胡動作序列、控制狀態與結算結果，用於即時對戰同步與回放查詢。</li>
+    <li><strong>推播通知權杖（選填）</strong>：僅在您同意開啟通知時，我們會儲存裝置的推播 Token（APNs／FCM／Web Push），用於寄送輪到您、入桌邀請或代打狀態變更通知。</li>
+  </ul>
+
+  <h2>二、我們不收集與不做的事</h2>
+  <ul>
+    <li><strong>無廣告、無跨 App 追蹤</strong>：本服務不包含第三方廣告 SDK，也不進行任何跨網站或跨 App 行為追蹤。</li>
+    <li><strong>無真錢博弈與儲值</strong>：本服務為純休閒娛樂麻將遊戲，不涉及現金交易、可兌換籌碼或任何博弈要素。</li>
+    <li><strong>不存取通訊錄、相機或位置</strong>：本服務不會要求讀取您的聯絡人、GPS 定位或其他無關權限。</li>
+  </ul>
+
+  <h2>三、資料保存與安全</h2>
+  <ul>
+    <li>所有網路傳輸皆透過 HTTPS / TLS 加密。</li>
+    <li>對局與回放紀錄於伺服器端保留以供對局進行與查核；帳號資料於您主動刪除帳號前持續保留。</li>
+    <li>Personal Token 僅以雜湊形式保存於持久化儲存層，您可隨時重置 Token。</li>
+  </ul>
+
+  <h2>四、資料刪除與您的權利</h2>
+  <p>您可隨時要求永久刪除帳號及所有關聯資料（含顯示名稱、帳號 ID、上傳之頭像、推播 Token 與驗證憑證）。詳細步驟請參閱 <a href="/mj/delete-account/">帳號與資料刪除說明</a>。</p>
+
+  <h2>五、聯絡方式</h2>
+  <p>若您對本隱私權政策或資料處理有任何疑問，歡迎來信 <a href="mailto:tautiu.dev@gmail.com">tautiu.dev@gmail.com</a>，或前往 <a href="https://mj.pahud.dev/support">支援與常見問題</a> 頁面與我們聯繫。</p>
+
+  <nav class="nav">
+    <a href="https://mj.pahud.dev/">返回小繆打麻將</a>
+    <a href="/mj/terms/">服務條款</a>
+    <a href="/mj/delete-account/">刪除帳號</a>
+    <a href="https://mj.pahud.dev/support">支援中心</a>
+  </nav>
+</main>
+</body>
+</html>
